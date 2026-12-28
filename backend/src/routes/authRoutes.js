@@ -1,0 +1,18 @@
+
+import express from "express";
+import {
+  registerUser,
+  loginUser,
+} from "../controllers/authController.js";
+
+import { authLimiter } from "../middleware/rateLimiter.js";
+
+const router = express.Router();
+
+// Register Route
+router.post("/register", authLimiter, registerUser);
+
+// Login Route
+router.post("/login", authLimiter, loginUser);
+
+export default router;
